@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer as createHttpsServer } from 'node:https';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
-import app from './server/app';
+import app from './server/app.js';
 
 const startLocalServer = async () => {
   const port = Number(process.env.PORT || 3001);

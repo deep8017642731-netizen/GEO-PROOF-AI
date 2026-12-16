@@ -2,15 +2,15 @@ import 'dotenv/config';
 
 import express, { type ErrorRequestHandler } from 'express';
 import { GoogleGenAI } from '@google/genai';
-import { requestNvidiaSmartGeometry } from './providers/nvidiaSmart';
-import { verifyGeometrySolution } from './verification';
+import { requestNvidiaSmartGeometry } from './providers/nvidiaSmart.js';
+import { verifyGeometrySolution } from './verification.js';
 import {
   createGeometrySolution,
   GeometryResponseError,
   parseModelResponse,
   ProblemInputError,
   solveDeterministically,
-} from './geometryResponse';
+} from './geometryResponse.js';
 
 type ModelMode = 'auto' | 'gemini' | 'nvidia' | 'ollama';
 type ProviderName = 'gemini' | 'ollama' | 'nvidia';

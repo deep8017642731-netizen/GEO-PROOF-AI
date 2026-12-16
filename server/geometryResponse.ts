@@ -1,4 +1,4 @@
-import type { GeometrySolution, ProofStep } from '../src/types';
+import type { GeometrySolution, ProofStep } from '../src/types.js';
 
 export class GeometryResponseError extends Error {
   status = 502;

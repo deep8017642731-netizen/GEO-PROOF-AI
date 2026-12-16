@@ -1,4 +1,4 @@
-import type { GeometrySolution, VerificationResult, VerificationStepResult } from '../src/types';
+import type { GeometrySolution, VerificationResult, VerificationStepResult } from '../src/types.js';
 
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
 
