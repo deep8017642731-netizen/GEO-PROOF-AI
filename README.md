@@ -31,9 +31,24 @@ GeoProof currently provides multimodal AI geometry reasoning and an explicit pen
 
 Open [https://localhost:3001](https://localhost:3001). The HTTPS certificate and private key are stored in the ignored `.certs/` directory. Do not commit certificate private keys or `.env` files.
 
+## Deploy on Vercel
+
+The Vite build is published from `dist`, and `api/[...path].ts` exports the reusable Express API as a Vercel Node.js Function. `vercel.json` sends API requests to that function and provides SPA fallback routing for frontend deep links. The serverless handler does not start a listener; the local `server.ts` remains responsible for Vite middleware, local HTTPS, and `npm start`.
+
+Import the repository into Vercel with the project root as the Root Directory. The configured build command is `npm run build`, and the output directory is `dist`.
+
+Configure these server-side environment variables in the Vercel project settings:
+
+- `GEMINI_API_KEY` to use Gemini (required for Gemini and Auto mode).
+- `NVIDIA_API_KEY` to use NVIDIA Smart (required when NVIDIA is selected).
+- `GEMINI_MODEL`, `GEMINI_API_BASE_URL`, `NVIDIA_MISTRAL_MODEL`, `NVIDIA_KIMI_MODEL`, `NVIDIA_NEMOTRON_MODEL`, and `AI_PROVIDER_TIMEOUT_MS` are optional provider settings.
+- `OLLAMA_URL` and `OLLAMA_MODEL` are optional. Vercel does not default to localhost; enable Ollama only by setting `OLLAMA_URL` to a reachable remote service. Loopback and localhost URLs are rejected.
+
+Never add secrets with a `VITE_` prefix. Vite exposes `VITE_` variables to browser code. Vercel requests are limited to a 4 MB JSON body by the app to stay below the platform's default function request limit; this also limits image upload size. Local development retains its existing 25 MB JSON limit.
+
 ## AI providers
 
-Gemini is the primary provider in Auto mode. A temporary Gemini failure may try the configured local Ollama model. Auto mode never falls back to NVIDIA or another potentially paid hosted provider. Gemini, NVIDIA Smart, and Ollama are available as explicit selections; provider and model are included in each AI result.
+Gemini is the primary provider in Auto mode. A temporary Gemini failure may try the configured Ollama service. Auto mode never falls back to NVIDIA or another potentially paid hosted provider. Gemini, NVIDIA Smart, and Ollama are available as explicit selections; provider and model are included in each AI result.
 
 This version integrates Gemini, NVIDIA Smart, and Ollama; it does not call Z.AI. Provider responses are non-streaming. Plain-text answers and fenced JSON are handled safely, optional diagram/proof fields are normalized, and malformed/truncated responses return a specific API error. Basic arithmetic and rectangle area/perimeter are computed deterministically; these results contain no proof steps and are explicitly marked as calculations, not proofs. AI proof candidates remain unverified until the independent verifier runs.
 
