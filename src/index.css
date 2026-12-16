@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@import "katex/dist/katex.min.css";
+
+.math-renderer {
+  color: inherit;
+}
+
+.math-renderer-block {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+  text-align: center;
+  -webkit-overflow-scrolling: touch;
+}
+
+.math-renderer-block .katex {
+  display: inline-block;
+  margin: 0;
+  min-width: max-content;
+}
+
+.math-renderer-inline {
+  display: inline-block;
+  vertical-align: baseline;
+  max-width: 100%;
+}
+
+.math-renderer-error {
+  color: #fbbf24;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .math-renderer-block {
+    font-size: 0.9em;
+  }
+}
